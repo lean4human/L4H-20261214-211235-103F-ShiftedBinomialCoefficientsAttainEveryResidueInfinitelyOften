@@ -11,13 +11,13 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "state": "preparing",
       "target_digest": "131eef1d94f01f9aef7a3bd0a17964b5e8822acef7bc4f186ab29134d3b85ebd",
       "source": {
-        "revision": "cc932c140cca74e99d0d2dc6d7e450f13ee84227",
+        "revision": "e702099017320f12224edcafe574a4355f5da2a0",
         "path": "README.md",
-        "sha256": "c1696c768717625750139778e846dc8d55fc496556e5253174b51bc155343d30",
+        "sha256": "5e2dd8231e285bd82eaf26f030a60184392ff137f7c7b6b6bae489ea4a93c983",
         "authors": [
           "Victor J. W. Guo",
           "Christian Krattenthaler"
