@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "负平移可使前面少量 n 的指标为负。α = β = 0 也属于原量词，且是 Vsemirnov 反例使用的情形。",
+      "clause": "integer-parameters",
+      "conclusion": "固定平移后才选 n，保证同一条二项式系数序列接受每个 r 的检验。Target 先用整数算术构造上标和下标，再检查两者的符号。",
+      "definitions": "a 与 b 分别是上标和下标的斜率，α 与 β 分别是在整数域中相加的常量。",
+      "dependencies": "Lean 的 ℤ、自然数到整数的嵌入与整数乘加。",
+      "hypotheses": "严格次序只约束 a、b，两个平移可独立取负数、零或正数。",
+      "nonvacuity": "a = 2、b = 1、α = −3、β = −2、p = 3 时，n = 2 给出上标 1、下标 0 和剩余 1。",
+      "quantifiers": "a、b、α、β 都是外层独立全称量化的整数。对固定的四元组和素数，随后才量化 r、N 和 n。",
+      "scope_and_credit": "README 第 5 行，Target 第 4 行及第 8 至 9 行。任意整数参数来自 He 与 Yuan 所引 Guo 与 Krattenthaler 猜想 7.1。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b = 0 或 b = a 时相应前提失败。最小乘数对是 a = 2、b = 1。",
+      "clause": "multiplier-order",
+      "conclusion": "对任意允许的平移，an+α、bn+β 和两者的差随 n 趋于正无穷。这同时保证最终指标非负且下标至多等于上标。",
+      "definitions": "链式不等式等价于两个整数严格不等式 0 < b 与 b < a。",
+      "dependencies": "整数线性序和正斜率一次式的下界。",
+      "hypotheses": "a、b 和 a−b 都至少为 1。原文容许 a 与 b 有公因子。",
+      "nonvacuity": "反例 a = 4、b = 2 满足 0 < 2 < 4，且两者的最大公因数为 2。",
+      "quantifiers": "对每一组外层量化的整数，只有满足 0 < b < a 的情形要求后续结论。",
+      "scope_and_credit": "README 第 5 行，Target 第 5 行。引文保留原猜想的两个严格不等式。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 2 在 a 为奇数时合格。合数及整除 a 的素数均使前提失败。",
+      "clause": "admissible-prime",
+      "conclusion": "每个允许的固定素数都进入原断言。p 值在计算一列剩余时保持固定，避免与同文猜想 1.1 的指数型模数或 Sun 对角问题的线性模数混淆。",
+      "definitions": "Nat.Prime 表示正素数，故 p ≥ 2。将 p 嵌入 ℤ 后，p 整除 a 等价于存在整数 q 使 a = p q。",
+      "dependencies": "Nat.Prime、整数整除及标准自然数嵌入。",
+      "hypotheses": "同时要求 p 为素数和 p 不整除 a。对 p 与 b 的整除关系没有额外假设。",
+      "nonvacuity": "a = 4、b = 2 时 p = 5 合格。a = 6、b = 5 时 p = 5 也合格，虽有 5 整除 b。",
+      "quantifiers": "p 是外层任意选择的自然数。选定合格的 p 后，r 和所有 n 的同余均使用该素数。",
+      "scope_and_credit": "README 第 5 行，Target 第 4 至 5 行。素数条件及不整除 a 均由印刷第 430 页的猜想 1.5 明列。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r = 0 与 r = p−1 都属于题域。r = p 代表与零相同的同余类，已经由 r = 0 覆盖。",
+      "clause": "each-residue",
+      "conclusion": "全称断言要求每个代表分别取得无界的见证。缺少一个合格代表即足以否定整条断言。",
+      "definitions": "自然数约束和 r < p 合在一起，给出模 p 的 p 个标准代表 0 至 p−1。",
+      "dependencies": "自然数线性次序和正模数下标准余数的唯一性。",
+      "hypotheses": "由 p 为素数可得 p ≥ 2，因此代表集含零及至少一个非零元素。",
+      "nonvacuity": "p = 5 时，r = 2 与 r = 3 都处在要求范围内。Vsemirnov 的零平移例遗漏两者。",
+      "quantifiers": "每一组固定的合格参数和 p 都全称量化 r。其后的阈值 N 可任取，见证 n 可随 r 与 N 改变。",
+      "scope_and_credit": "README 第 5 行，Target 第 6 行。印刷第 430 页列出全部 p 个代表，第 431 页的反例限制可取代表。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N = 0 时任意满足其他条件的正 n 可作为见证。有限个命中至多覆盖其最大值以下的阈值。",
+      "clause": "unbounded-positive-witnesses",
+      "conclusion": "原文的无限多个正整数与 Target 的无界见证等价。对于反例中的 r = 2，可令 N = 0，因为连一个正见证都不存在。",
+      "definitions": "满足条件的正整数 n 构成集合 S。S 无限当且仅当每个 N 都有 S 中元素严格大于 N，因为每个有界的自然数集有限，而每个有限自然数集有上界。",
+      "dependencies": "有界自然数集的有限性。五进制示例使用 Lucas 定理，见 He 与 Yuan 引理 2.1。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=4",
+      "hypotheses": "阈值任取且 N ≥ 0，所以 N < n 蕴含 n > 0。指标有效性和剩余等式须由同一个 n 满足。",
+      "nonvacuity": "在 a = 4、b = 2、α = β = 0、p = 5 例中，n = 5^j 对任意自然数 j 都给出剩余 1。两个指标乘以 5^j 只是在五进制末端补零，Lucas 乘积保持为 6 ≡ 1，因此这一类的见证确实无界。",
+      "quantifiers": "对固定参数、p、r，先给任意自然数阈值 N，再给满足所有后续条件的自然数 n。",
+      "scope_and_credit": "README 第 5 行，Target 第 7 至 10 行。无界性对应原猜想中的 infinitely many positive integers。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指标等于零时允许取值。任一指标为负时，该 n 不满足合取条件，因此 toNat 对负整数给出的零不能构成见证。",
+      "clause": "nonnegative-shifted-indices",
+      "conclusion": "排除负指标恰好落实冻结 README 的非负定义域。对每组参数至多排除有限个正 n，因而尾部上的无限性保持不变。",
+      "definitions": "上标 U = an+α、下标 L = bn+β 先按整数计算。只有 0 ≤ U、0 ≤ L 时，相应 toNat 转换按原值读作自然数。",
+      "dependencies": "整数正斜率下界和 toNat 在非负整数上的精确保值。",
+      "hypotheses": "0 < b < a 保证 a、b ≥ 1。若 n ≥ max(1, −α, −β)，则 U ≥ n+α ≥ 0 且 L ≥ n+β ≥ 0。",
+      "nonvacuity": "当 a = 2、b = 1、α = β = −3 时，n = 2 给出 U = 1、L = −1，n = 3 给出 U = 3、L = 0，体现了负指标与零边界的区别。",
+      "quantifiers": "对每个候选 n，同时检查上标与下标，两个约束与 N < n 和同余条件共用同一个见证。",
+      "scope_and_credit": "README 第 17 行，Target 第 8 至 11 行。He 与 Yuan 在印刷第 429 页给出非负指标定义，第 430 页的量词允许任意整数平移。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 0 或 k = m 时系数为 1，其中包括 m = k = 0。k = m+1 时系数为零。",
+      "clause": "binomial-convention",
+      "conclusion": "Target 的 Nat.choose 同时实现阶乘公式及超界为零的约定。由 U−L = (a−b)n+α−β、a−b ≥ 1，可知任何 L > U 的见证只可能在有限初段。",
+      "definitions": "Nat.choose 的两个输入依次为自然数上标与下标。设输入为 m、k，当 0 ≤ k ≤ m 时其值是 m!/(k!(m−k)!)，k > m 时其值为零。",
+      "dependencies": "Mathlib 的 Nat.choose，自然数阶乘公式和超界为零性质。",
+      "hypotheses": "U、L 的非负性使 toNat 保值。L ≤ U 并非本题的额外前提，L > U 仍按约定得到良定义的零值。",
+      "nonvacuity": "a = 2、b = 1、α = 0、β = 3、p = 3 时，n = 1 给出上标 2、下标 4，系数为零。n = 3 给出相等的两个指标 6，系数为 1。",
+      "quantifiers": "对每个满足非负指标条件的 n，在对应的上标和下标处求二项式系数。",
+      "scope_and_credit": "README 第 17 行，Target 第 11 行。阶乘公式和超界约定来自 He 与 Yuan 印刷第 429 页第一节开头。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1、2、3 分别给出 C(4,2) = 6、C(8,4) = 70、C(12,6) = 924，模 5 为 1、0、4。各自再把 n 乘以 5 的任意自然次幂，Lucas 数字乘积不变。",
+      "clause": "shifted-congruence",
+      "conclusion": "设 k = 2n，以五进制写 k 的数字 dᵢ。若有 dᵢ ≥ 3，取最低的这种数字。翻倍时更低各位至多为 2，所以没有进位进入该位，2k 在该位的数字为 2dᵢ−5 < dᵢ。Lucas 乘积有一个零因子，故系数模 5 为零。若所有 dᵢ ≤ 2，翻倍全程无进位，各数字的因子为二项式系数 C(0,0) = 1、C(2,1) = 2、C(4,2) = 6，而 6 ≡ 1 mod 5。乘积等于 2 的 s 次幂模 5，其中 s 为数字 1 的个数。因 5 为奇数，k 与其数字和同奇偶。k = 2n 为偶数，所以 s 为偶数，乘积只能为 1 或 4。于是所有正 n 的剩余都在 {0,1,4} 内，r = 2 时连 N = 0 也无见证，故原全称命题为假。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=4",
+      "definitions": "第 8 至 9 行逐字对应公式中的 an+α 和 bn+β。令 C 为所得自然数二项式系数。C % p = r 等价于 C ≡ r mod p，因为 p > 0 且 r 是 0 至 p−1 中的唯一标准代表。",
+      "dependencies": "自然数取余的唯一性，以及 He 与 Yuan 印刷第 432 页引理 2.1 的 Lucas 数字乘积。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=4",
+      "hypotheses": "取 a = 4、b = 2、α = β = 0、p = 5、r = 2，所有外层前提成立。任取 n > 0 时，两指标 4n、2n 已经是非负整数。",
+      "nonvacuity": "上述三个值都实际出现且各出现无穷多次。满足全部外层前提的 r = 2 和 r = 3 从未出现。",
+      "quantifiers": "固定合格的 a、b、α、β、p、r。对每个阈值要求某个更大的正 n 同时满足有效指标和余数等式。",
+      "scope_and_credit": "README 第 8 行，Target 第 8 至 11 行。原同余属于 Guo 与 Krattenthaler 猜想 7.1。零平移反例归功于 Vsemirnov，He 与 Yuan 于印刷第 431 页转述。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "64786c864c18aff72e50930c3b879d5464ec4cb53ccf4f6077d94c32bc63a2f6",
+  "repository": "lean4human/L4H-20261214-211235-103F-ShiftedBinomialCoefficientsAttainEveryResidueInfinitelyOften",
+  "reviewer_operation": "site-review-0glWgpSEeLM2mp-VL_yOnnmCGJu6UX33E7ykcjzGMdA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-211235-103F-ShiftedBinomialCoefficientsAttainEveryResidueInfinitelyOften 的冻结审查修订为 4，源提交为 e702099017320f12224edcafe574a4355f5da2a0。审查上下文与 HTTP 200 审查回执正文相等，管理详情的题号、当前修订及仓库与其一致。README 中的英文标题、陈述、出处和定义与管理详情及英文翻译逐字一致，中文陈述、登记作者、位置和既有归功也逐字对应。管理详情中的 leanStatement、原实施请求中的 leanStatement、实施 Target 和冻结 Target 解码后逐字节相等，包括末尾换行。冻结 Target 的 SHA-256 重算为 131eef1d94f01f9aef7a3bd0a17964b5e8822acef7bc4f186ab29134d3b85ebd。早期出版请求的 written-result 和 proved-in-source 分类已由当前登记的 open-question 和 conjecture 取代。当前分类记录原始命题的文献形式，既有否证由 priorCredit 与 prior-solution 明确归功。\n\n固定 He 与 Yuan PDF 的 SHA-256 为 41b9acbfa2d796542cd4564c8bafc242baed7bec59bd2d47d5100eca237dcfd5，与来源登记相符，从该 PDF 提取的布局文本也与固定转录逐字节相同。印刷第 429、430、431、432、438 和 448 页分别对应 PDF 第 1、2、3、4、10 和 20 页。第 429 页给出作者署名和系数定义。第 430 页在猜想 1.5 中明引 Guo 与 Krattenthaler 的猜想 7.1，保留整数平移、0 < b < a、p 为素数且 p 不整除 a、全部剩余类及无穷多个正见证。第 431 页开头将包括零平移情形在内的反例归功于 Vsemirnov，并明言猜想为假。第 448 页参考文献 [4]、[9] 给出两篇 2014 年论文的书目信息。对这两篇论文的归功核对以固定 He 与 Yuan 论文的引文、转述和书目为据。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=20\n\n固定题面保存原猜想的肯定命题，审查结论支持这种对应关系。对任意合格参数，正斜率保证非负指标约束只排除有限个正整数。余数等式精确保留全部同余类，而对每个 N 寻找 n > N 与无限性等价。逐条审计以 Lucas 定理复算零平移反例，对每个正 n 都排除剩余 2 和 3。He 与 Yuan 定理 1.6 的非零存在性、问题 3.5 的一般非零见证、问题 3.6 的零平移剩余集合，以及定理 1.9 后的 Sun 对角问句各有自己的结论和范围。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=4 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10\n\n固定 Trureturing 的五个快照逐件匹配登记的 SHA-256 和 Git blob。dossier、Library、Blueprint 及实现都将 claim 定位为定理 1.9 后的对角见证。该 claim 对每个 k ≥ 3 给出某个正 n，使 (k−1)n+1 不整除 C(k²n,kn)。上游 result 和其相邻摄入件的 Solution.lean 接口同属这个对角命题，模数与量词结构均与本题有别。当前相关题实施目录提供 Target.lean 与出版请求，来源登记标明 proofApplicable 为 false。本件对实施源码作静态比对，并以自然语言数学论证确认既有反例。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Problems/sun-diagonal-binomial-nondivisibility.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Library/Digit/heyuan2024binomialconjectures.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Blueprint/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L32-L34 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L450-L456\n\n格式以指定的 remark3Item2/request.json 及同目录 response.json、after.json、disclosure.json 核对。提交响应为 HTTP 200，随后审查状态为 submitted 且修订由 1 变为 2，披露记录为 accepted。去掉 agentDisclosure 后按键排序并以紧凑 UTF-8 JSON 序列化，重算该请求的 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，响应正文按同法重算为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，两者均与披露记录相符。本件沿用该请求的 review_scope、双语三字段纯文字 reading、逐字子串 clauses、按相同顺序逐条对应的 audit.clauses 以及 supported 和 matches 的取值。",
+  "source_digest": "5e2dd8231e285bd82eaf26f030a60184392ff137f7c7b6b6bae489ea4a93c983",
+  "target_id": "proposition"
+}

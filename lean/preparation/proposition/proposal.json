@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a,b,\\alpha,\\beta\\in\\mathbb{Z}$",
+      "id": "integer-parameters",
+      "lean_fragment": "∀ (a b α β : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$0<b<a$",
+      "id": "multiplier-order",
+      "lean_fragment": "0 < b → b < a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $p$ be a prime with $p\\nmid a$.",
+      "id": "admissible-prime",
+      "lean_fragment": "Nat.Prime p → ¬ ((p : ℤ) ∣ a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $r\\in\\{0,1,\\ldots,p-1\\}$",
+      "id": "each-residue",
+      "lean_fragment": "∀ r : ℕ, r < p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are infinitely many positive integers $n$ such that",
+      "id": "unbounded-positive-witnesses",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ,\n          let upper := a * (n : ℤ) + α\n          let lower := b * (n : ℤ) + β\n          N < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count positive integers $n$ for which both shifted indices are nonnegative.",
+      "id": "nonnegative-shifted-indices",
+      "lean_fragment": "0 ≤ upper ∧ 0 ≤ lower ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonnegative integers $m$ and $k$, use $\\binom{m}{k}=\\frac{m!}{k!(m-k)!}$ when $k\\le m$ and $\\binom{m}{k}=0$ when $k>m$.",
+      "id": "binomial-convention",
+      "lean_fragment": "Nat.choose upper.toNat lower.toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{an+\\alpha}{bn+\\beta}\\equiv r\\pmod p",
+      "id": "shifted-congruence",
+      "lean_fragment": "Nat.choose upper.toNat lower.toNat % p = r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e702099017320f12224edcafe574a4355f5da2a0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the conjecture with explicit bounds on the residue and the shifted indices. In Vsemirnov’s zero-shift example, the two multipliers are four and two and the prime is five. Only zero, one and four occur, so the conjecture fails.",
+      "credit": "Victor J. W. Guo and Christian Krattenthaler proposed the conjecture. M. Vsemirnov disproved it. Yuqing He and Pingzhi Yuan quote the conjecture and report his counterexamples.",
+      "motivation": "The conjecture asks whether binomial coefficients with linearly growing indices and arbitrary integer shifts visit every residue infinitely often modulo a fixed prime.",
+      "statement": "Let $a,b,\\alpha,\\beta\\in\\mathbb{Z}$ satisfy $0<b<a$, and let $p$ be a prime with $p\\nmid a$. Is it true that for every $r\\in\\{0,1,\\ldots,p-1\\}$ there are infinitely many positive integers $n$ such that\n\n$$\n\\binom{an+\\alpha}{bn+\\beta}\\equiv r\\pmod p \\,?\n$$",
+      "title": "Guo and Krattenthaler’s conjecture on shifted binomial residues"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确了剩余代表、平移后指标的取值范围和无界见证条件。Vsemirnov 的零平移例取乘数四和二、素数五，所得剩余只有零、一、四，从而否定原猜想。",
+      "credit": "Victor J. W. Guo 与 Christian Krattenthaler 提出猜想，M. Vsemirnov 给出反例。Yuqing He 与 Pingzhi Yuan 引述猜想并转述了他的反例。",
+      "motivation": "该猜想考察上下标按一次式增长并允许任意整数平移时，二项式系数在固定素数模下是否会无穷多次取到每个剩余类。",
+      "statement": "设 $a,b,\\alpha,\\beta\\in\\mathbb{Z}$ 且 $0<b<a$，设 $p$ 为不整除 $a$ 的素数。对于每个 $r\\in\\{0,1,\\ldots,p-1\\}$，是否都有无穷多个正整数 $n$ 满足\n\n$$\n\\binom{an+\\alpha}{bn+\\beta}\\equiv r\\pmod p \\,?\n$$",
+      "title": "Guo 与 Krattenthaler 关于平移后二项式系数剩余类的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-211235-103F-ShiftedBinomialCoefficientsAttainEveryResidueInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "p = 2 在 a 为奇数时纳入，r = 0 与 r = p−1 均纳入。负平移可产生有限个负指标，零指标纳入。下标大于上标时按零值计算。阈值 N = 0 要求正 n。",
+    "correspondence": {
+      "conclusion": "每个固定参数组和标准代表 r 都要求无界的正自然数见证 n，使两个平移后的指标非负且相应二项式系数除以 p 的余数等于 r。",
+      "correspondence": "Target 对 a、b、α、β 用 ℤ，并在 ℤ 上检查 p 不整除 a。自然数 r 的 r < p 保留全部标准代表。对任意自然数 N 给出 n > N 实现正见证的无限性。指标先在 ℤ 中计算，经非负性约束后以 toNat 输入 Nat.choose，最后的取余等式实现同余。",
+      "definitions": "印刷第 429 页定义了非负上下标的二项式系数，并规定下标大于上标时值为零。冻结 README 采用这一约定，明确只计两指标非负的正 n。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1",
+      "hypotheses": "a、b、α、β 任取整数，0 < b < a，p 为不整除 a 的任意正素数。α 与 β 各自任取。对每组这样的参数，r 取模 p 的全部标准代表。",
+      "reviewer": "site-review-0glWgpSEeLM2mp-VL_yOnnmCGJu6UX33E7ykcjzGMdA",
+      "scope": "审查冻结修订 4 的 Guo 与 Krattenthaler 猜想及文献归功。He 与 Yuan 的问题 3.5 询问某个非零见证，定理 1.6 解决 p > a > b > 0 的范围。问题 3.6 要求确定零平移的可取剩余集合。定理 1.9 后的 Sun 对角问题涉及随 n 变化的除数。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=10",
+      "source_statement": "Yuqing He 与 Pingzhi Yuan 在《Results on some conjectures about binomial coefficients》印刷第 430 页将 Victor J. W. Guo 与 Christian Krattenthaler 的猜想 7.1 逐项引为猜想 1.5。对任意满足条件的整数参数与素数，原文要求每个剩余类分别出现无穷多次。印刷第 431 页开头归功于 M. Vsemirnov 的反例否定该要求。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=2 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3"
+    },
+    "dependencies": "命题使用 Mathlib 的整数与自然数、标准嵌入、Nat.Prime、整数整除、Int.toNat、Nat.choose 和自然数取余。数学复核另用自然数集无限等价于无界、正斜率一次式最终非负，以及 He 与 Yuan 引理 2.1 所载 Lucas 定理。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=4",
+    "domains": "a、b、α、β 取整数。p 取满足前提的正素数，r 取 0 至 p−1，N 取所有自然数，n 取超过 N 且使两指标非负的自然数。Nat.choose 和取余在自然数中计算。",
+    "nonvacuity": "例如 a = 4、b = 2、α = β = 0、p = 5 满足全部外层前提，所有正 n 的指标均有效。n = 1、2、3 实际取得剩余 1、0、4。r = 2、3 是合法代表且被反例排除。",
+    "preparer": "site-publication-e702099017320f12224edcafe574a4355f5da2a0",
+    "reviewer": "site-review-0glWgpSEeLM2mp-VL_yOnnmCGJu6UX33E7ykcjzGMdA",
+    "source_sha256": "5e2dd8231e285bd82eaf26f030a60184392ff137f7c7b6b6bae489ea4a93c983",
+    "target_digest": "131eef1d94f01f9aef7a3bd0a17964b5e8822acef7bc4f186ab29134d3b85ebd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Victor J. W. Guo",
+      "Christian Krattenthaler"
+    ],
+    "locator": "Guo and Krattenthaler’s Conjecture Seven dot One, quoted as Conjecture One dot Five on printed page 430 of He and Yuan’s article. The counterexamples appear at the start of printed page 431.\nGuo 与 Krattenthaler 的猜想七点一，由 He 与 Yuan 在论文印刷第 430 页引为猜想一点五。反例见印刷第 431 页开头。",
+    "path": "README.md",
+    "prior_credit": "Victor J. W. Guo and Christian Krattenthaler proposed the conjecture. M. Vsemirnov disproved it. He and Yuan quote the conjecture and report that with multipliers four and two, both shifts zero, and prime five, the only possible residues are zero, one, and four.\nVictor J. W. Guo 与 Christian Krattenthaler 提出该猜想。M. Vsemirnov 给出了否证。He 与 Yuan 引用了猜想，并转述了两乘数为四和二、两平移量均为零、素数为五时只可能得到零、一和四这三个剩余类的结果。",
+    "revision": "e702099017320f12224edcafe574a4355f5da2a0",
+    "sha256": "5e2dd8231e285bd82eaf26f030a60184392ff137f7c7b6b6bae489ea4a93c983"
+  },
+  "source_digest": "5e2dd8231e285bd82eaf26f030a60184392ff137f7c7b6b6bae489ea4a93c983",
+  "sources": {
+    "README.md": {
+      "sha256": "5e2dd8231e285bd82eaf26f030a60184392ff137f7c7b6b6bae489ea4a93c983"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a b α β : ℤ) (p : ℕ),\n    0 < b → b < a → Nat.Prime p → ¬ ((p : ℤ) ∣ a) →\n      ∀ r : ℕ, r < p →\n        ∀ N : ℕ, ∃ n : ℕ,\n          let upper := a * (n : ℤ) + α\n          let lower := b * (n : ℤ) + β\n          N < n ∧ 0 ≤ upper ∧ 0 ≤ lower ∧\n            Nat.choose upper.toNat lower.toNat % p = r\n",
+    "state": "preparing",
+    "target_digest": "131eef1d94f01f9aef7a3bd0a17964b5e8822acef7bc4f186ab29134d3b85ebd"
+  },
+  "target_id": "proposition"
+}
